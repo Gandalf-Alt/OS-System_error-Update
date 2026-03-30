@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OS: System Error Update</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+      font-family: Arial, sans-serif;
+      color: #ffffff;
+      padding: 40px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .title-box {
+      background: #000000;
+      padding: 20px 40px;
+      border-radius: 15px;
+      border: 2px solid #00d9a3;
+    }
+
+    .title {
+      font-size: 32px;
+      font-weight: bold;
+      color: #00d9a3;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .scope-box {
+      background: #00d9a3;
+      padding: 15px 30px;
+      border-radius: 25px;
+      max-width: 600px;
+      flex: 1;
+    }
+
+    .scope-text {
+      color: #000000;
+      font-weight: bold;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .brand-logo-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0 30px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .brand-logo {
+      width: min(320px, 100%);
+      height: auto;
+      display: block;
+    }
+
+    .main-header {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .error-highlight {
+      color: #ff4444;
+    }
+
+    .states-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .state-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid #00d9a3;
+      border-radius: 12px;
+      padding: 25px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .state-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 217, 163, 0.3);
+    }
+
+    .state-card.action-required {
+      border-color: #ffaa00;
+      background: rgba(255, 170, 0, 0.1);
+    }
+
+    .state-title {
+      color: #00d9a3;
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .state-card.action-required .state-title {
+      color: #ffaa00;
+    }
+
+    .diamond {
+      width: 12px;
+      height: 12px;
+      background: #00d9a3;
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .state-card.action-required .diamond {
+      background: #ffaa00;
+    }
+
+    .state-subtitle {
+      color: #cccccc;
+      font-size: 14px;
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    .action-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .action-list li {
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.5;
+    }
+
+    .action-list li:before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      color: #00d9a3;
+    }
+
+    .subsection {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .subsection-title {
+      font-weight: bold;
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+
+    .channel-link {
+      color: #00d9a3;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .warning-badge {
+      display: inline-block;
+      background: #ffaa00;
+      color: #000000;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 10px;
+    }
+
+    .footer {
+      background: rgba(0, 217, 163, 0.1);
+      border: 2px solid #00d9a3;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    .footer-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #ffffff;
+    }
+
+    .footer-text strong {
+      color: #00d9a3;
+    }
+
+    .logo {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 110px;
+      z-index: 999;
+    }
+
+    .logo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 20px;
+      }
+
+      .header {
+        flex-direction: column;
+      }
+
+      .title {
+        font-size: 24px;
+      }
+
+      .states-container {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        width: 78px;
+        bottom: 18px;
+        right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-box">
+        <div class="title">OS: System<br />Error Update</div>
+      </div>
+
+      <div class="scope-box">
+        <div class="scope-text">
+          THIS PROCEDURE APPLIES TO ALL GAMETIME REPRESENTATIVES DURING INTERACTIONS WITH FANS VIA PHONE, EMAIL, CHAT, SLACK, OR K-TASK.
+        </div>
+      </div>
+    </div>
+
+    <!-- Brand/logo section -->
+    <div class="brand-logo-section">
+      <img
+        class="brand-logo"
+        src="./Gametime_id0sIFytyb_1.svg"
+        alt="Gametime brand logo"
+      />
+    </div>
+
+    <h2 class="main-header">
+      UPDATED PROCESS BELOW WHEN HANDLING <span class="error-highlight">SYSTEM_ERROR</span> ORDERS
+    </h2>
+
+    <div class="states-container">
+      <div class="state-card">
+        <div class="state-title">
+          <span class="diamond"></span>
+          Submitted for Settlement Trans State
+        </div>
+        <div class="state-subtitle">(100% Charged)</div>
+        <ul class="action-list">
+          <li>No action required from T&amp;S</li>
+          <li>Ping TO so they can check with the Seller.</li>
+        </ul>
+      </div>
+
+      <div class="state-card">
+        <div class="state-title">
+          <span class="diamond"></span>
+          Rejected OS
+        </div>
+        <div class="state-subtitle">(Order Failed – Buyer Not Charged)</div>
+        <ul class="action-list">
+          <li>No action required from T&amp;S.</li>
+          <li>Inform the fan that the purchase did not go through.</li>
+        </ul>
+      </div>
+
+      <div class="state-card action-required">
+        <div class="state-title">
+          <span class="diamond"></span>
+          Authorized
+          <span class="warning-badge">⚠️ ACTION REQUIRED</span>
+        </div>
+        <div class="state-subtitle">(Pending Charge – Action Required) These require immediate handling</div>
+        <ul class="action-list">
+          <li style="margin-bottom: 15px;">Check for duplicate purchases from the fan.</li>
+        </ul>
+
+        <div class="subsection">
+          <div class="subsection-title">If duplicate exists:</div>
+          <ul class="action-list">
+            <li>Ping <a href="#" class="channel-link">#ts_escalations</a> to void charge.</li>
+          </ul>
+        </div>
+
+        <div class="subsection">
+          <div class="subsection-title">If no duplicate:</div>
+          <ul class="action-list">
+            <li>Create a Kustomer Task and TO will handle the case.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p class="footer-text">
+        <strong>Please ensure this process is followed consistently</strong> to avoid errors, customer impact, and potential chargebacks. Let me know if you have any questions. Below where you can spot the Trans State.
+      </p>
+    </div>
+  </div>
+
+  <!-- Floating logo using the uploaded SVG file -->
+  <div class="logo">
+    <img src="./Gametime_id0sIFytyb_1.svg" alt="Gametime logo" />
+  </div>
+</body>
+</html>
